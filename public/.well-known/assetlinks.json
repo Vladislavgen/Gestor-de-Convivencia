@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.gestor_de_convivencia.twa",
+        "sha256_cert_fingerprints": ["D0:AD:74:57:FD:AE:35:1B:CE:47:01:C5:96:45:5B:83:0E:E0:A7:B8:4C:3A:35:05:81:E1:F8:E9:5E:90:FE:25"]
+      }
+    }]
