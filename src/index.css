@@ -81,6 +81,12 @@ a {
   align-items: start;
 }
 
+/* Sin esto, un contenido ancho (una tabla) estira la columna y la página
+   se desborda hacia el costado en el celular */
+.grid-2 > * {
+  min-width: 0;
+}
+
 .encabezado {
   display: flex;
   justify-content: space-between;
@@ -448,6 +454,16 @@ th.numero {
 
   h1 {
     font-size: 1.45rem;
+  }
+
+  /* Tablas más compactas para que entren en la pantalla del celular */
+  th,
+  td {
+    padding: 0.55rem 0.3rem;
+  }
+
+  td.numero {
+    font-size: 0.85rem;
   }
 }
 
