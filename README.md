@@ -2,7 +2,9 @@
 
 Aplicación web para personas que viven juntas (pareja, amigos, compañeros de depto). Permite cargar los gastos compartidos, ver cuánto le corresponde a cada uno y quién le debe a quién, registrar los pagos entre miembros y organizar las tareas de la casa.
 
-Trabajo práctico para la materia **Plataformas de Desarrollo** (Parcial 2).
+Trabajo práctico para la materia **Plataformas de Desarrollo** (Parcial 2 y Examen Final).
+
+Aplicación en producción: [gestor-de-convivencia.vercel.app](https://gestor-de-convivencia.vercel.app)
 
 ## Funcionalidades
 
@@ -18,6 +20,7 @@ Trabajo práctico para la materia **Plataformas de Desarrollo** (Parcial 2).
 - Tareas de la casa con responsable, fecha límite y estado (pendiente, hecha, vencida).
 - Datos de ejemplo: con un clic se carga un hogar de cinco personas con tres meses de gastos, pagos y tareas.
 - Diseño responsive para usar desde el celular.
+- PWA: se puede instalar en el celular, abre sin conexión y tiene su versión Android (APK).
 
 ## Probar la aplicación
 
@@ -30,6 +33,7 @@ En la pantalla de inicio de sesión, el botón **Probar con la cuenta demo** ent
 - [Firebase](https://firebase.google.com/): Authentication y Cloud Firestore
 - [Gemini API](https://ai.google.dev/) (Google AI Studio) a través de `@google/genai`
 - CSS puro
+- PWA: Web App Manifest y Service Worker escritos a mano, sin plugins
 
 ## Cómo correr el proyecto
 
@@ -63,6 +67,24 @@ docker compose up --build
 4. Registrar una app web y copiar la configuración al archivo `.env`.
 
 Para el despliegue, agregar el dominio del hosting en **Authentication > Settings > Authorized domains**.
+
+## PWA y app Android
+
+La aplicación es una Progressive Web App:
+
+- `public/manifest.json`: nombre, colores, modo `standalone` e íconos de 192 y 512 px (normales y *maskable*).
+- `public/sw.js`: Service Worker. Al instalarse guarda el *app shell* (el `index.html`, el JS y el CSS); después responde con *cache first* para el JS y el CSS (llevan un hash en el nombre) y con *network first* para el `index.html`, el manifest y los íconos. Las llamadas a Firebase y a Gemini van siempre a la red.
+- `src/main.jsx`: registra el Service Worker (solo en producción).
+- `src/services/firebase.js`: Firestore usa caché local persistente, así los datos ya cargados se pueden ver sin conexión. Cuando no hay red aparece un aviso arriba de la pantalla.
+
+Para probarla en local hay que usar la versión compilada, porque en `npm run dev` el Service Worker no se registra:
+
+```bash
+npm run build
+npm run preview
+```
+
+El APK de Android se genera con [PWABuilder](https://www.pwabuilder.com/) a partir de la URL de producción. La app se empaqueta como Trusted Web Activity (TWA).
 
 ## Estructura del proyecto
 
