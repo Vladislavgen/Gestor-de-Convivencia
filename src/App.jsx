@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
+import AvisoConexion from "./components/AvisoConexion";
 import RutaPrivada from "./components/RutaPrivada";
 import Login from "./pages/Login";
 import Registro from "./pages/Registro";
@@ -15,6 +16,7 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Navbar />
+        <AvisoConexion />
         <main className="contenedor">
           <Routes>
             <Route path="/login" element={<Login />} />

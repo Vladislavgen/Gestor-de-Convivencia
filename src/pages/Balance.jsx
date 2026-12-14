@@ -175,40 +175,42 @@ function Balance() {
       <div className="grid-2">
         <div className="card">
           <h2>Saldo por miembro</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Miembro</th>
-                <th className="numero">Pagó</th>
-                <th className="numero">Diferencia</th>
-              </tr>
-            </thead>
-            <tbody>
-              {balance.saldos.map((saldo) => (
-                <tr key={saldo.uid}>
-                  <td>
-                    {saldo.nombre}
-                    {saldo.uid === usuario.uid && (
-                      <span className="badge badge-ok">vos</span>
-                    )}
-                  </td>
-                  <td className="numero">{formatearMonto(saldo.pago)}</td>
-                  <td
-                    className={`numero ${
-                      saldo.diferencia > 0.01
-                        ? "positivo"
-                        : saldo.diferencia < -0.01
-                          ? "negativo"
-                          : ""
-                    }`}
-                  >
-                    {saldo.diferencia > 0.01 ? "+" : ""}
-                    {formatearMonto(saldo.diferencia)}
-                  </td>
+          <div className="tabla-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Miembro</th>
+                  <th className="numero">Pagó</th>
+                  <th className="numero">Diferencia</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {balance.saldos.map((saldo) => (
+                  <tr key={saldo.uid}>
+                    <td>
+                      {saldo.nombre}
+                      {saldo.uid === usuario.uid && (
+                        <span className="badge badge-ok">vos</span>
+                      )}
+                    </td>
+                    <td className="numero">{formatearMonto(saldo.pago)}</td>
+                    <td
+                      className={`numero ${
+                        saldo.diferencia > 0.01
+                          ? "positivo"
+                          : saldo.diferencia < -0.01
+                            ? "negativo"
+                            : ""
+                      }`}
+                    >
+                      {saldo.diferencia > 0.01 ? "+" : ""}
+                      {formatearMonto(saldo.diferencia)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="ayuda">
             Diferencia positiva: le deben. Negativa: debe. Los pagos entre
             miembros ya están descontados.
